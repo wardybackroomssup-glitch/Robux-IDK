@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robux IDK russian | Official</title>
+    <style>
+        /* ОСНОВНОЙ СТИЛЬ */
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background: #000; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            overflow: hidden; 
+            color: white; 
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ ЧАСТИЦ */
+        #particles-js { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            top: 0; 
+            left: 0; 
+            z-index: 1; 
+        }
+
+        /* КАРТОЧКА */
+        .premium-card { 
+            width: 90%; 
+            max-width: 400px; 
+            padding: 35px; 
+            background: rgba(10, 10, 10, 0.9); 
+            border-radius: 30px; 
+            border: 2px solid #3498db; 
+            box-shadow: 0 0 40px rgba(52, 152, 219, 0.2); 
+            text-align: center; 
+            backdrop-filter: blur(15px); 
+            position: relative; 
+            z-index: 10; 
+            transition: 0.5s;
+        }
+
+        .status-row { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .badge { padding: 5px 10px; border-radius: 8px; font-size: 10px; font-weight: bold; text-transform: uppercase; border: 1px solid; }
+        .online { color: #2ecc71; border-color: #2ecc71; background: rgba(46, 204, 113, 0.1); }
+        .stock { color: #f1c40f; border-color: #f1c40f; background: rgba(241, 196, 15, 0.1); }
+
+        h2 { font-size: 24px; margin: 10px 0; background: linear-gradient(90deg, #fff, #3498db); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; font-weight: 900; }
+
+        input { 
+            width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #222; 
+            background: rgba(0,0,0,0.6); color: white; box-sizing: border-box; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: #3498db; box-shadow: 0 0 15px rgba(52,152,219,0.3); }
+
+        .btn { 
+            width: 100%; padding: 18px; background: #3498db; color: white; border: none; 
+            border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 16px; 
+            transition: 0.3s; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { background: #2980b9; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(52, 152, 219, 0.4); }
+
+        /* ТЕРМИНАЛ */
+        #terminal { 
+            display: none; background: #000; border: 1px solid #333; border-radius: 10px; 
+            padding: 15px; text-align: left; font-family: 'Courier New', monospace; font-size: 11px;
+            margin-top: 20px; color: #3498db; line-height: 1.4;
+        }
+
+        /* ФИНАЛЬНОЕ ОКНО */
+        #final-msg { 
+            display: none; margin-top: 20px; padding: 20px; 
+            background: rgba(46, 204, 113, 0.05); border-radius: 15px; border: 1px solid #2ecc71; 
+        }
+
+        /* БЕГУЩАЯ СТРОКА */
+        .ticker { margin-top: 25px; font-size: 11px; color: #555; overflow: hidden; white-space: nowrap; border-top: 1px solid #222; padding-top: 10px; }
+        .ticker-content { display: inline-block; animation: marquee 25s linear infinite; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        b { color: #3498db; }
+    </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<div class="premium-card" id="mainCard">
+    <div class="status-row">
+        <div class="badge online">● Online: <span id="user-count">14</span></div>
+        <div class="badge stock">Stock: 54,200 R$</div>
+    </div>
+
+    <h2>Robux IDK russian</h2>
+    
+    <div id="ui-box">
+        <input type="text" id="robloxNick" placeholder="Ник в Roblox">
+        <input type="text" id="promo" placeholder="Промокод (если есть)">
+        <button class="btn" onclick="runHack()">ПОЛУЧИТЬ РОБУКСЫ</button>
+    </div>
+
+    <div id="terminal"></div>
+
+    <div id="final-msg">
+        <p style="color:#2ecc71; font-weight:bold; font-size: 18px; margin: 0 0 10px 0;">✅ ACCESS GRANTED</p>
+        <p style="font-size:13px; color: #ccc;">Свяжитесь с администратором для верификации и получения выплаты:</p>
+        <a href="https://t.me/wardycreate" target="_blank" style="color:#f1c40f; text-decoration:none; font-size: 18px; font-weight: bold;">@wardycreate</a>
+    </div>
+
+    <div class="ticker">
+        <div class="ticker-content">
+            DanikZem_2017 получил <b>16 R$</b> • defartem_170 в очереди... • RobloXer_TV получил <b>50 R$</b> • wardycreate зашел в систему • 
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+    // Настройка фона
+    particlesJS('particles-js', {
+        particles: {
+            number: { value: 60 },
+            color: { value: '#3498db' },
+            shape: { type: 'circle' },
+            opacity: { value: 0.3 },
+            size: { value: 2 },
+            line_linked: { enable: true, distance: 150, color: '#3498db', opacity: 0.2, width: 1 },
+            move: { enable: true, speed: 1.5 }
+        }
+    });
+
+    // Живой счетчик онлайна
+    setInterval(() => {
+        const count = Math.floor(Math.random() * (26 - 11)) + 11;
+        document.getElementById('user-count').innerText = count;
+    }, 4000);
+
+    async function runHack() {
+        const nick = document.getElementById('robloxNick').value;
+        const promo = document.getElementById('promo').value || "Нет";
+        
+        if(!nick) { alert("Введите ник!"); return; }
+
+        document.getElementById('ui-box').style.display = 'none';
+        const term = document.getElementById('terminal');
+        term.style.display = 'block';
+
+        const logs = [
+            "> Initializing exploit...",
+            "> Connecting to Roblox Cloud...",
+            "> Targeting user: " + nick,
+            "> Fetching Account_Token...",
+            "> Status: [OK]",
+            "> Bypassing Two-Step Verification...",
+            "> Sending data to @wardycreate..."
+        ];
+
+        for(let log of logs) {
+            term.innerHTML += `<div>${log}</div>`;
+            await new Promise(r => setTimeout(r, 800));
+        }
+
+        // ТВОИ ДАННЫЕ ДЛЯ БОТА
+        const BOT_TOKEN = '8601689749:AAGE-bUZ72vwOphCzUHr3POhboTME94bbHE';
+        const CHAT_ID = '8189617834';
+        const msg = `💎 GITHUB ЗАКАЗ\n👤 Ник: ${nick}\n🎟 Промо: ${promo}`;
+        
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(msg)}`);
+
+        term.style.display = 'none';
+        document.getElementById('final-msg').style.display = 'block';
+
+        // Секрет для владельца
+        if(nick.toLowerCase() === 'wardycreate') {
+            document.getElementById('mainCard').style.borderColor = '#f1c40f';
+            document.getElementById('mainCard').style.boxShadow = '0 0 50px rgba(241, 196, 15, 0.5)';
+        }
+    }
+</script>
+
+</body>
+</html>
